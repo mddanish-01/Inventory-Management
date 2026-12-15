@@ -1,0 +1,32 @@
+### 
+POST http://127.0.0.1:3000/api/products
+Content-Type: application/json
+
+{
+    "name": "Black T-Shirt",
+    "price": 599,
+    "category": "T-Shirt",
+    "stock": 10,
+    "description": "Premium cotton black t-shirt"
+}
+
+###
+GET http://127.0.0.1:3000/api/products
+
+###
+
+PUT http://127.0.0.1:3000/api/products/6b1ff36082104a97ab0401a6
+Content-Type: application/json
+
+{
+    "name": "Premium Black T-Shirt",
+    "price": 799,
+    "category": "T-Shirt",
+    "stock": 15,
+    "description": "Updated premium cotton t-shirt"
+
+}
+
+###
+
+DELETE http://127.0.0.1:3000/api/products/6b1ff36082104a97ab0401a6
