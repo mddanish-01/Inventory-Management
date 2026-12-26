@@ -7,6 +7,7 @@ function App() {
   const [price, setPrice] = useState("");
   const [category, setCategory] = useState("");
   const [editId, setEditId] = useState(null);
+  const [search, setSearch] = useState("");
 
   useEffect(() => {
 
@@ -18,7 +19,7 @@ function App() {
 
     .then((data) => {
       setProducts(data.products);
-      console.log(data.products);
+      
     })
 
     .catch((error) => {
@@ -50,7 +51,7 @@ function App() {
       return response.json();
     })
     .then((data) => {
-      console.log(data);
+      
 
       if (editId) {
         setProducts(
@@ -88,6 +89,14 @@ function App() {
     setPrice(product.price);
     setCategory(product.category);
   };
+
+  const lowStock = products.filter((product) => {
+    return product.stock < 5;
+  });
+
+  const totalValue = products.reduce((total, product) => {
+    return total + product.price * product.stock;
+  }, 0);
   return (
     <div className="app">
       <aside className="sidebar">
@@ -115,7 +124,7 @@ function App() {
           <div className="stats">
             <div className="stat-card">
               <h3>Total Products</h3>
-              <h2>Total Products: {products.length}</h2>
+              <h2>{products.length}</h2>
             </div>
 
             <div className="stat-card">
@@ -125,18 +134,20 @@ function App() {
 
             <div className="stat-card">
               <h3>Low Stock</h3>
-              <h2>₹0</h2>
+              <h2>{lowStock.length}</h2>
             </div>
 
             <div className="stat-card">
               <h3>Total Revenue</h3>
-              <h2>₹0</h2>
+              <h2>₹{totalValue}</h2>
             </div>
           </div>  
         </section>
 
         <section className="products-section">
           <h2>All Products</h2>
+
+          <input type="text" placeholder="Search Products..." value={search} onChange={(e) => setSearch(e.target.value)}/>
 
           <table>
             <thead>
@@ -150,7 +161,11 @@ function App() {
             </thead>
 
             <tbody>
-              {products.map((product) => {
+              {products
+              .filter((product) => product.name.toLowerCase().includes(search.toLowerCase()) ||
+              product.category.toLowerCase().includes(search.toLowerCase())
+              )
+              .map((product) => {
                 return (
                   <tr key={product._id}>
                     <td>{product.name}</td>
