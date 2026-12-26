@@ -11,7 +11,7 @@ function App() {
 
   useEffect(() => {
 
-    fetch("http://127.0.0.1:3000/api/products")
+    fetch("https://inventory-management-hsds.onrender.com/api/products")
 
     .then((response) => {
       return response.json();
@@ -31,8 +31,8 @@ function App() {
     e.preventDefault();
 
     const url = editId
-    ? `http://127.0.0.1:3000/api/products/${editId}`:
-    "http://127.0.0.1:3000/api/products"; 
+    ? `https://inventory-management-hsds.onrender.com/api/products"${editId}`:
+    "https://inventory-management-hsds.onrender.com/api/products"; 
 
     const method = editId ? "PUT" : "POST";
     
@@ -70,7 +70,7 @@ function App() {
   };
 
   const handleDelete = (id) => {
-    fetch(`http://127.0.0.1:3000/api/products/${id}`,{
+    fetch(`https://inventory-management-hsds.onrender.com/api/products"${id}`,{
       method: "DELETE"
     })
     .then((response) => {
@@ -138,7 +138,7 @@ function App() {
             </div>
 
             <div className="stat-card">
-              <h3>Total Revenue</h3>
+              <h3>Inventory Value</h3>
               <h2>₹{totalValue}</h2>
             </div>
           </div>  
